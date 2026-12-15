@@ -21,11 +21,16 @@ function nearestTier(rounded: number): number {
   );
 }
 
-// The recommended 50,000-diamonds price at a given USD->AUD rate: the
-// computed value snapped to the nearest tier that has a price table.
+// The computed 50,000-diamonds price at a given USD->AUD rate (whole dollars).
+function recommendedValue(r: number): number {
+  return Math.round((50000 / US_DIAMOND_PRICE) * r * MARGIN * BANK_FEE);
+}
+
+// The same value snapped to the nearest tier that has a price table —
+// that snap is only for CHOOSING the table image (the deck skips
+// 1380 / 1470 / 1490).
 function recommendedTier(r: number): number {
-  const value = (50000 / US_DIAMOND_PRICE) * r * MARGIN * BANK_FEE;
-  return nearestTier(Math.round(value / 10) * 10);
+  return nearestTier(Math.round(recommendedValue(r) / 10) * 10);
 }
 
 export function DiamondPricing() {
@@ -64,7 +69,7 @@ export function DiamondPricing() {
       />
       {rate !== null && (
         <p className="text-[17px] leading-[1.73] text-subtext">
-          USD AUD = {rate.toFixed(3)} · recommended 50,000 = {tier}
+          USD AUD = {rate.toFixed(3)} · {recommendedValue(rate)}
         </p>
       )}
     </div>
