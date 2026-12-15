@@ -21,6 +21,13 @@ function nearestTier(rounded: number): number {
   );
 }
 
+// The recommended 50,000-diamonds price at a given USD->AUD rate: the
+// computed value snapped to the nearest tier that has a price table.
+function recommendedTier(r: number): number {
+  const value = (50000 / US_DIAMOND_PRICE) * r * MARGIN * BANK_FEE;
+  return nearestTier(Math.round(value / 10) * 10);
+}
+
 export function DiamondPricing() {
   const [rate, setRate] = useState<number | null>(null);
   const [tier, setTier] = useState<number>(1300);
@@ -32,12 +39,13 @@ export function DiamondPricing() {
       .then((d) => {
         if (!alive) return;
         const r: number = typeof d?.rate === "number" ? d.rate : FALLBACK_RATE;
-        const value = (50000 / US_DIAMOND_PRICE) * r * MARGIN * BANK_FEE;
         setRate(r);
-        setTier(nearestTier(Math.round(value / 10) * 10));
+        setTier(recommendedTier(r));
       })
       .catch(() => {
-        if (alive) setRate(FALLBACK_RATE);
+        if (!alive) return;
+        setRate(FALLBACK_RATE);
+        setTier(recommendedTier(FALLBACK_RATE));
       });
     return () => {
       alive = false;
@@ -55,7 +63,9 @@ export function DiamondPricing() {
         className="w-full max-w-3xl rounded-2xl object-contain shadow-lg"
       />
       {rate !== null && (
-        <p className="text-[17px] leading-[1.73] text-subtext">USD AUD = {rate.toFixed(3)}</p>
+        <p className="text-[17px] leading-[1.73] text-subtext">
+          USD AUD = {rate.toFixed(3)} · recommended 50,000 = {tier}
+        </p>
       )}
     </div>
   );
