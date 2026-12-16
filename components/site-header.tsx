@@ -20,7 +20,7 @@ function NavButton({
   external?: boolean;
 }) {
   const cls =
-    "flex h-[34px] w-[34px] shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-control shadow-[0_1px_2px_rgba(20,20,28,0.10),0_4px_10px_rgba(20,20,28,0.12),0_12px_28px_rgba(20,20,28,0.16)] transition hover:scale-[1.3] hover:bg-control-hover active:scale-[1.12] active:bg-control-active sm:h-10 sm:w-10";
+    "flex h-[34px] w-[34px] shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-control shadow-[0_2px_10px_rgba(120,120,120,0.35)] transition hover:scale-[1.3] hover:bg-control-hover active:scale-[1.12] active:bg-control-active sm:h-10 sm:w-10 dark:shadow-[0_1px_2px_rgba(20,20,28,0.10),0_4px_10px_rgba(20,20,28,0.12),0_12px_28px_rgba(20,20,28,0.16)]";
   const inner = (
     <span className={href ? cls : cls}>
       <span className="flex items-center justify-center overflow-hidden">{children}</span>
@@ -84,7 +84,7 @@ export function SiteHeader() {
                 alt="Info"
                 width={26}
                 height={26}
-                className="object-contain"
+                className="object-contain invert dark:invert-0"
               />
             </NavButton>
             <NavButton label="WhatsApp" href={WHATSAPP} external>

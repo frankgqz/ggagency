@@ -48,12 +48,12 @@
   --on-ink: #f2f5fc;
   --heading: #000000;             /* headings = black (was lilac purple, Frank 2026-10-26) */
   --cta: #000000;                 /* CTA = black (was lilac purple, Frank 2026-10-26) */
-  --control: #222228;             /* header control buttons (on black bars) */
-  --control-hover: #2d2d35;
-  --control-active: #3a3a44;
+  --control: transparent;         /* light: chips stripped — icons float */
+  --control-hover: rgba(28, 26, 26, 0.06);
+  --control-active: rgba(28, 26, 26, 0.10);
   --spline: #ffffff;              /* light: the dino on white */
   --bar: #ffffff;                 /* top bar initial: white */
-  --bar-scroll: rgba(255, 255, 255, 0.22); /* light: on scroll = much more transparent */
+  --bar-scroll: rgba(255, 255, 255, 0.85); /* light: on scroll = nearly solid */
   --bar-solid: #ffffff;           /* footer bar: white (both themes) */
   --bar-text: #1c1a1a;            /* text/icons on the bars (both themes) */
 }
@@ -73,6 +73,9 @@
   --bar-scroll: #000000;
   --bar-solid: #000000;
   --bar-text: #eef2fb;
+  --control: #222228;             /* dark: chips stay dark (on black bars) */
+  --control-hover: #2d2d35;
+  --control-active: #3a3a44;
 }
 
 /* ===== Theme tier 2: derived — re-resolve automatically per theme ===== */
